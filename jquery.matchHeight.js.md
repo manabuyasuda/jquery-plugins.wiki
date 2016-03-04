@@ -15,7 +15,7 @@ $(function() {
 ## オプション
 オプションは指定しなくてもいい場合が多い。
 
-```
+```js
 $(function() {
   $('.item').matchHeight({
     byRow: true, // 行を検出するか（true or false）
