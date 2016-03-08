@@ -43,12 +43,12 @@ $(function() {
 });
 ```
 
-デフォルトでは`.image-swith`が指定されていて、`_sp`が含まれている画像ファイルは768px以上になると`_pc`に置換される。`_pc`が含まれている画像ファイルは768px未満になると`_sp`に置換される。
+デフォルトでは`.js-image-switch`が指定されていて、`_sp`が含まれている画像ファイルは768px以上になると`_pc`に置換される。`_pc`が含まれている画像ファイルは768px未満になると`_sp`に置換される。
 
 ```html
 <!-- 768px未満 -->
-<img src="image_sp.png" alt="">
+<img src="image_sp.png" alt="" class="js-image-switch">
 
 <!-- 768px以上 -->
-<img src="image_pc.png" alt="">
+<img src="image_pc.png" alt="" class="js-image-switch">
 ```
