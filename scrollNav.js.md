@@ -5,29 +5,29 @@
 ```js
 // @desc - スクロールの方向を判断して、ナビゲーションの表示を切り替えます。
 $(function() {
-  // 表示を切り替えるナビゲーションのクラス名を指定する。
+  // 表示を切り替えるナビゲーションのクラス名とstateクラス名を指定する。
   var $nav = $('.nav');
   var state = 'is-active';
-  $nav.addClass(state);
 
   var startPos = 0;
-  var scrollTimer;
+  // 表示させるページ上部からの高さ
+  var displayPos = 200;
 
-  $(window).scroll(function(){
+  $(window).on('scroll', function() {
+    $nav.addClass(state);
     var currentPos = $(this).scrollTop();
 
-      // スクロールの動作が終わってから処理を実行。
-      // 現在の位置より進むとstateクラスが削除され、
-      // 戻るとstateクラスが付与される。
-      clearTimeout(scrollTimer);
-      scrollTimer = setTimeout(function() {
-    if (currentPos >= startPos) {
-      $nav.removeClass(state);
-    } else {
+　　// 下に向かってスクロールしていて、
+    // さらに、任意のスクロール量を超えている場合はstateを削除、
+    // 上に向かってスクロールしている場合はstateを追加
+    if(currentPos >= displayPos) {
+      if(currentPos >= startPos) {
+        $nav.removeClass(state);
+      } else {
         $nav.addClass(state);
+      }
     }
     startPos = currentPos;
-      }, 10);
   });
 });
 ```
@@ -55,7 +55,6 @@ body {
   width: 100%;
   opacity: 0;
   visivility: hidden;
-  transition: all ease-out 0.3s;
   background-color: #fff;
   border-bottom: 1px solid #eee;
 }
@@ -64,8 +63,10 @@ body {
   z-index: 1;
   opacity: 1;
   visivility: visible;
+  transition: opacity ease-out 0.3s;
 }
 
 .nav li {
   display: inline-block;
-}```
+}
+```
