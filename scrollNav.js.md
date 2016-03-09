@@ -10,7 +10,7 @@ $(function() {
   var state = 'is-active';
 
   var startPos = 0;
-  // 表示させるページ上部からの高さ
+  // displayPos以上スクロールすると処理を実行
   var displayPos = 200;
 
   $(window).on('scroll', function() {
