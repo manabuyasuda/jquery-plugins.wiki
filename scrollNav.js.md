@@ -57,13 +57,15 @@ body {
   visivility: hidden;
   transition: all ease-out 0.3s;
   background-color: #fff;
-  &.is-active {
-    z-index: 1;
-    opacity: 1;
-    visivility: visible;
-  }
-  li {
-    display: inline-block;
-  }
+  border-bottom: 1px solid #eee;
 }
-```
+
+.nav.is-active {
+  z-index: 1;
+  opacity: 1;
+  visivility: visible;
+}
+
+.nav li {
+  display: inline-block;
+}```
