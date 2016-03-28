@@ -20,7 +20,7 @@ $(function() {
 
   function imageSwitch() {
     // ウィンドウサイズを取得する。
-    var windowWidth = parseInt($(window).width());
+    var windowWidth = parseInt($(window).innerWidth());
 
     // ページ内にあるすべての`.js-image-switch`に適応される。
     $elem.each(function() {
