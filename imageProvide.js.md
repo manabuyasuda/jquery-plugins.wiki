@@ -17,7 +17,7 @@ $(function() {
   function imageProvide() {
     // ウィンドウサイズの取得
     var windowWidth = parseInt(window.innerWidth);
-    // ブレイクポイントの初期化。
+    // 取得するカスタムデータ属性の初期化。
     var setData = {};
 
     $imageProvide.each(function() {
@@ -46,7 +46,7 @@ $(function() {
         }
       }
 
-      // 取得した`src`属性を付与する。
+      // 取得したカスタムデータ属性で`src`属性を書き換える。
       $this.attr('src', setData);
     });
   }
