@@ -5,7 +5,7 @@
 
 ```js
 $(function() {
-// @desc - img要素内のsrc属性をマウスオーバーに応じて置換する。
+// @desc - img要素内のsrc属性をマウスオーバーに応じて置換する。プリロードに対応。
 // @example html
 // <img src="example_off.jpg" class="js-image-hover">
 function imageHover() {
@@ -14,15 +14,20 @@ function imageHover() {
   var off = '_off.';
   var current = '_current.';
   // ページ内に対象の要素がある場合に処理。
-  var $images = $image.length;
-  if($images) {
+  if($image.length) {
 
     $image.each(function() {
       var $this = $(this);
 
-      // src属性に`_current.`が入ってない場合に、
-      // マウスオーバーで`_off.`を`_on.`に
-      // マウスアウトで`_on.`を`_off.`に変更する。
+      // imageオブジェクトを生成して、`on`画像のプリロードをする。
+      if($this.attr("src").match(off)){
+        var preloadImage = new Image();
+        preloadImage.src = $this.attr("src").replace(off, on);
+      }
+
+      // src属性に`current`が入ってない場合に、
+      // マウスオーバーで`off`を`on`に
+      // マウスアウトで`on`を`off`に変更する。
       if(!$this.attr('src').match(current)) {
         $this.hover(
           function() {
