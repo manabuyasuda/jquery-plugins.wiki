@@ -19,14 +19,27 @@ $(function() {
       // カスタムデータ属性から取得し、変数に格納する。
       var $data = $this.data('image-set');
 
-      // 引数に空でない文字列があれば返す。
-      function checkData(data1, data2, data3) {
-        if(data1) {
-          return data1;
-        } else if(data2) {
-            return data2;
-        } else if(data3) {
-          return data3;
+      /**
+       * @desc - 文字列の中から、空文字以外で最初に渡した文字列を返します。
+       * @param {String} data - 文字列か空の文字列をカンマ区切りで渡します。
+       * @example - checkData(["", "array2"]) => array2
+       */
+      function checkData(data) {
+        var result = [];
+        var len = data.length;
+        // 文字列が空でない場合は配列に格納する。
+        for(var i = 0; i < len; i++) {
+          if(data[i]) {
+            result.push(data[i]);
+          }
+          // 配列に1つ以上格納されたらfor文を終了する。
+          if(result.length === 1) {
+            break;
+          }
+        }
+        // 配列の個数が0以外であれば、配列の1つ目の値を返す。
+        if(result.length) {
+          return result[0];
         } else {
           return false;
         }
