@@ -20,41 +20,44 @@ $(function() {
       var $data = $this.data('image-set');
 
       /**
-       * @desc - 文字列の中から、空文字以外で最初に渡した文字列を返します。
-       * @param {String} data - 文字列か空の文字列をカンマ区切りで渡します。
-       * @example - checkData(["", "array2"]) => array2
+       * @desc - arguments(可変長変数)を配列に変換します。
+       * @param {arguments} args - 引数はブラケット`[]`で囲んで渡します。
        */
-      function checkData(data) {
-        var result = [];
-        var len = data.length;
-        // 文字列が空でない場合は配列に格納する。
-        for(var i = 0; i < len; i++) {
-          if(data[i]) {
-            result.push(data[i]);
-          }
-          // 配列に1つ以上格納されたらfor文を終了する。
-          if(result.length === 1) {
-            break;
-          }
-        }
-        // 配列の個数が0以外であれば、配列の1つ目の値を返す。
-        if(result.length) {
-          return result[0];
-        } else {
-          return false;
-        }
+      function convertIntoArray(args) {
+        return Array.prototype.slice.call(args);
       }
 
-      // 768px以上1000px未満ではtb、なければspかpc
-      if(windowWidth >= tb && windowWidth < pc) {
-        setData = checkData($data[1], $data[0], $data[2]);
-        // 1000px以上ではpc、なければtbかsp
-      } else if(windowWidth >= pc) {
-        setData = checkData($data[2], $data[1], $data[0]);
-        // 768px未満ではsp、なければtbかpc
-      } else {
-        setData = checkData($data[0], $data[1], $data[2]);
+      /**
+       * @desc - 配列の中から、空文字以外で最初に渡した文字列を返します。
+       * @param {Array} data
+       */
+      function selectData(data) {
+        len = data.length;
+        for(var i = 0; i < len; i++) {
+          if(data[i]) {
+            return data[i];
+          }
+        }
       }
+      // 配列に変換した可変長引数を代入する変数の初期化。
+      var convertData = [];
+
+      // 768px以上1000px未満ではtb, sp, pcの優先順位で変数に格納する。
+      if(windowWidth >= tb && windowWidth < pc) {
+        convertData = convertIntoArray([$data[1], $data[0], $data[2]]);
+        setData = selectData(convertData);
+
+        // 1000px以上ではpc, tb, spの優先順位で変数に格納する。
+      } else if(windowWidth >= pc) {
+        convertData = convertIntoArray([$data[2], $data[1], $data[0]]);
+        setData = selectData(convertData);
+
+        // 768px未満ではsp, tb, pcの優先順位で変数に格納する。
+      } else {
+        convertData = convertIntoArray([$data[0], $data[1], $data[2]]);
+        setData = selectData(convertData);
+      }
+
       // 取得したパスでsrc属性を書き換える。
       $this.attr('src', setData);
     });
@@ -70,6 +73,7 @@ $(function() {
     }, 200);
   });
 });
+
 ```
 
 カスタムデータ属性には画像ファイルのパスか、空文字を含めた文字列を3つ指定する。指定していない（空文字）のブレイクポイントは無視され小さいサイズの画像が表示される。`src`属性は指定しても、してなくても動作する。
