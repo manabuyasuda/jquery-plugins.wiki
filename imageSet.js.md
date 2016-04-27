@@ -10,7 +10,7 @@ $(function() {
 
   function imageSet() {
     // 現在のウィンドウサイズを取得する。
-    var windowWidth = parseInt(window.innerWidth);
+    var windowWidth = window.innerWidth;
     // 付与するsrc属性を初期化する。
     var setData = {};
 
