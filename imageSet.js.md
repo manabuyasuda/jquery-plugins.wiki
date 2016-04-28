@@ -11,8 +11,6 @@ $(function() {
   function imageSet() {
     // 現在のウィンドウサイズを取得する。
     var windowWidth = window.innerWidth;
-    // 付与するsrc属性を初期化する。
-    var setData = {};
 
     $imageSet.each(function() {
       var $this = $(this);
@@ -39,27 +37,21 @@ $(function() {
           }
         }
       }
+
       // 配列に変換した可変長引数を代入する変数の初期化。
-      var convertData = [];
-
-      // 768px以上1000px未満ではtb, sp, pcの優先順位で変数に格納する。
+      var arrayData = [];
+      // convertIntoArray関数に複数の文字列を渡して、配列に変換する。
       if(windowWidth >= tb && windowWidth < pc) {
-        convertData = convertIntoArray([$data[1], $data[0], $data[2]]);
-        setData = selectData(convertData);
-
-        // 1000px以上ではpc, tb, spの優先順位で変数に格納する。
+        arrayData = convertIntoArray([$data[1], $data[0], $data[2]]);
       } else if(windowWidth >= pc) {
-        convertData = convertIntoArray([$data[2], $data[1], $data[0]]);
-        setData = selectData(convertData);
-
-        // 768px未満ではsp, tb, pcの優先順位で変数に格納する。
+        arrayData = convertIntoArray([$data[2], $data[1], $data[0]]);
       } else {
-        convertData = convertIntoArray([$data[0], $data[1], $data[2]]);
-        setData = selectData(convertData);
+        arrayData = convertIntoArray([$data[0], $data[1], $data[2]]);
       }
 
-      // 取得したパスでsrc属性を書き換える。
-      $this.attr('src', setData);
+      // selectData関数で引数に渡した配列の空の文字列以外の文字列を
+      // [0]から優先して取得して、src属性を書き換える。
+      $this.attr('src', selectData(arrayData));
     });
   }
   imageSet()
@@ -73,7 +65,6 @@ $(function() {
     }, 200);
   });
 });
-
 ```
 
 カスタムデータ属性には画像ファイルのパスか、空文字を含めた文字列を3つ指定する。指定していない（空文字）のブレイクポイントは無視され小さいサイズの画像が表示される。`src`属性は指定しても、してなくても動作する。
