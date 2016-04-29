@@ -18,7 +18,7 @@ $(function() {
     // href属性に渡すURLを格納する変数の初期化。
     var setData = {};
     // 現在のウィンドウサイズの測定。
-    var windowWidth = parseInt(window.innerWidth);
+    var windowWidth = window.innerWidth;
 
     $selectLink.each(function() {
       var $this = $(this);
