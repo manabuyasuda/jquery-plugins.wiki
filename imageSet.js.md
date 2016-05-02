@@ -1,9 +1,19 @@
-## スクリプト
+カスタムデータ属性を使用したレスポンシブイメージのスクリプトです。
+
+カスタムデータ属性には画像ファイルのパスか、空文字を含めた文字列を3つ指定し、それぞれをカンマで区切ります。小さなサイズ用の画像パスから指定します。指定していない（空文字）のブレイクポイントは無視され、小さいサイズの画像が表示されます。`src`属性は指定しても、してなくても動作します。
+
+```html
+<img src="" data-image-set='["image_sp.jpg", "image_tb.jpg", "image_pc.jpg"]'>
+<img src="" data-image-set='["image_sp.jpg", "", "image_pc.jpg"]'>
+<img src="" data-image-set='["image_sp.jpg", "image_tb.jpg", ""]'>
+```
+
+変数として`tb`と`pc`を指定します。デフォルトでは0~767px、768px~999px、1000px以上の3箇所で画像が切り替わります。
 
 ```js
 $(function() {
-  // 処理の対象になる要素を取得。
-  var $imageSet = $('.js-image-set');
+  // 処理の対象になる要素をカスタムデータ属性から取得。
+  var $imageSet = $('[data-image-set]');
   // ブレイクポイントを2箇所指定する。
   var tb = 768;
   var pc = 1000;
@@ -14,7 +24,7 @@ $(function() {
 
     $imageSet.each(function() {
       var $this = $(this);
-      // カスタムデータ属性から取得し、変数に格納する。
+      // カスタムデータ属性からURLを配列で取得し、変数に格納する。
       var $data = $this.data('image-set');
 
       /**
@@ -65,12 +75,4 @@ $(function() {
     }, 200);
   });
 });
-```
-
-カスタムデータ属性には画像ファイルのパスか、空文字を含めた文字列を3つ指定する。指定していない（空文字）のブレイクポイントは無視され小さいサイズの画像が表示される。`src`属性は指定しても、してなくても動作する。
-
-```html
-<img src="" class="js-image-set" data-image-set='["image_sp.jpg", "image_tb.jpg", "image_pc.jpg"]'>
-<img src="" class="js-image-set" data-image-set='["image_sp.jpg", "", "image_pc.jpg"]'>
-<img src="" class="js-image-set" data-image-set='["image_sp.jpg", "image_tb.jpg", ""]'>
 ```
