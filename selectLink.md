@@ -1,20 +1,21 @@
-## 概要
-* スマホとPCで`href`属性を切り替える
-* `.js-select-link`とカスタムデータ属性の`data-select-link`を指定する
-* ウィンドウサイズに応じて動的にも`href`属性が切り替わる
+スマホとPCで`href`属性を切り替えるスクリプトです。カスタムデータ属性の`data-select-link`に小さいサイズからURLを記述します。ウィンドウサイズによって動的に切り替わります。
 
-## スクリプト
+* カスタムデータ属性に`data-select-link`を使用します。
+* 値にはシングルクオーテーションとブラケットで囲み、小さいウィンドウサイズ用のURLから指定、ダブルクオーテーションで囲み、カンマでつなげる
 
-* `$selectLink`には対象となる要素
-* `$data`にはカスタムデータ属性名を指定
-* デフォルトでは768pxでPC向けのURLに切り替わる
+```html
+<a href="example.com/sp" data-select-link='["example.com/sp", "example.com/pc"]'></a>
+```
+
+* `chageWidth`には切り替えるウィンドウサイズ（デフォルト768px）を指定します
 
 ```js
 $(function() {
-  // @desc - アンカータグのリンク先をウィンドウサイズによって動的に切り替える
-  // 処理対象とする要素。
-  var $selectLink = $('.js-select-link');
   function selectLink() {
+    // 処理対象とする要素。
+    var $selectLink = $('[data-select-link]');
+    // リンクを切り替えるウィンドウサイズ。
+    var chageWidth = 768;
     // href属性に渡すURLを格納する変数の初期化。
     var setData = {};
     // 現在のウィンドウサイズの測定。
@@ -25,13 +26,14 @@ $(function() {
       // カスタムデータ属性からhref属性に指定する値を配列で取得。
       var $data = $this.data('select-link');
 
-      // 768px以上でカスタムデータ属性の2つ目の値を、768px未満で1つ目の値に切り替える。
-      if(windowWidth >= 768) {
+      // src属性の切り替え。
+      if(windowWidth >= chageWidth) {
         setData = $data[1];
       } else {
         setData = $data[0];
       }
       $this.attr('href', setData);
+      console.log(setData);
     });
   }
   selectLink();
@@ -45,14 +47,4 @@ $(function() {
     }, 200);
   });
 });
-```
-
-## マークアップ
-
-* クラス属性に`.js-select-link`を指定する
-* カスタムデータ属性に`data-select-link`を使用する
-* 値にはシングルクオーテーションとブラケットで囲み、URLはダブルクオーテーションで囲み、カンマでつなげる
-
-```html
-<a href="example.com/sp" data-select-link='["example.com/sp", "example.com/pc"]' class="js-select-link">data-select-link</a>
 ```
