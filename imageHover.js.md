@@ -16,16 +16,13 @@ function imageHover() {
     $image.each(function() {
       var $this = $(this);
 
-      // imageオブジェクトを生成して、`on`画像のプリロードをする。
-      if($this.attr("src").match(off)){
+      if(!$this.attr('src').match(current) && $this.attr('src').match(off)) {
+
+        // imageオブジェクトを生成して、`on`画像のプリロードをする。
         var preloadImage = new Image();
         preloadImage.src = $this.attr("src").replace(off, on);
-      }
 
-      // src属性に`off`が入っている場合だけ、
-      // マウスオーバーで`off`を`on`に
-      // マウスアウトで`on`を`off`に変更する。
-      if(!$this.attr('src').match(current) && $this.attr('src').match(off)) {
+        // マウスオーバーで`off`を`on`に、マウスアウトで`on`を`off`に変更する。
         $this.hover(
           function() {
             $this.attr('src', $this.attr('src').replace(off, on));
@@ -34,6 +31,7 @@ function imageHover() {
             $this.attr('src', $this.attr('src').replace(on, off));
           }
         );
+
       }
     });
   }
