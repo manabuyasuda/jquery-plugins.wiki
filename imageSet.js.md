@@ -12,13 +12,13 @@
 
 ```js
 $(function() {
-  // 処理の対象になる要素をカスタムデータ属性から取得。
-  var $imageSet = $('[data-image-set]');
-  // ブレイクポイントを2箇所指定する。
-  var tb = 768;
-  var pc = 1000;
 
   function imageSet() {
+    // 処理の対象になる要素をカスタムデータ属性から取得。
+    var $imageSet = $('[data-image-set]');
+    // ブレイクポイントを2箇所指定する。
+    var tb = 768;
+    var pc = 1000;
     // 現在のウィンドウサイズを取得する。
     var windowWidth = window.innerWidth;
 
@@ -64,15 +64,11 @@ $(function() {
       $this.attr('src', selectData(arrayData));
     });
   }
-  imageSet()
+  imageSet();
 
   // 動的なリサイズは操作後0.2秒経ってから処理を実行する。
-  var resizeTimer;
-  $(window).on('resize', function() {
-    clearTimeout(resizeTimer);
-    resizeTimer = setTimeout(function() {
-      imageSet();
-    }, 200);
-  });
+  $(window).on('resize', debounce(function() {
+    imageSet();
+  }, 200));
 });
 ```
