@@ -19,7 +19,7 @@ var _ua = (function(){
 })();
 ```
 
-modern.IEで検証した結果。
+VirtualBoxで検証した結果。
 
 ```js
 /**
