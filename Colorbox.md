@@ -336,3 +336,24 @@ $(function() {
   filter: progid:DXImageTransform.Microsoft.gradient(startColorstr=#00FFFFFF,endColorstr=#00FFFFFF);
 }
 ```
+
+
+## スワイプ対応
+colorbox自身にはスワイプとフリック機能がない。[TouchSwipe-Jquery-Plugin](https://github.com/mattbryson/TouchSwipe-Jquery-Plugin)でその機能を補完する。
+
+```bash
+npm install jquery-touchswipe
+```
+
+モーダルで表示する要素に対してスワイプイベントを記述する。
+
+```js
+$(".c-timeline__content").swipe({
+  swipeLeft:function(){
+    $.colorbox.next()
+  },
+  swipeRight:function(){
+    $.colorbox.prev()
+  }
+});
+```
